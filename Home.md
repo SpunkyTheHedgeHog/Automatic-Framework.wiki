@@ -113,4 +113,4 @@ AutoImage
 AutoMarker
 ```
 
-I'll make a page explaining how to use the UI functions one day, for now though, looking at [https://steamcommunity.com/sharedfiles/filedetails/?id=2837641138](Autumnatic's Dev Map) can help
+I'll make a page explaining how to use the UI functions one day, for now though, looking at [Autumnatic's Dev Map](https://steamcommunity.com/sharedfiles/filedetails/?id=2837641138) can help
