@@ -2,6 +2,7 @@
 
 ## Here is Every Single Function :
 
+### Arithmetic Functions
 ```
 AutoLogistic
 AutoLogisticScaled
