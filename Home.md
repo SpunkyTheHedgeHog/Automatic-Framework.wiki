@@ -51,6 +51,7 @@ AutoBoundsSize
 AutoDrawBounds
 ```
 ### Table Functions
+```
 AutoTableCount
 AutoTableContains
 AutoTableLast
