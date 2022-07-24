@@ -25,6 +25,7 @@ AutoLerpUnclamped
 AutoMove
 AutoDist
 ```
+### Vector Functions
 ```
 AutoRndVec
 AutoVecDist
@@ -39,22 +40,33 @@ AutoVecMax
 AutoVecSubsituteX
 AutoVecSubsituteY
 AutoVecSubsituteY
+```
+### Bounds Functions
+```
 AutoBoundsCorrection
 AutoBoundsGetPos
 AutoBoundsGetFaceCenters
 AutoBoundsGetCorners
 AutoBoundsSize
 AutoDrawBounds
+```
+### Table Functions
 AutoTableCount
 AutoTableContains
 AutoTableLast
 AutoTableDeepCopy
+```
+### Utility Functions
+```
 AutoDefault
 AutoVecToXML
 AutoSetReadOnly
 AutoToString
 AutoSplit
 AutoHSVToRGB
+```
+### Game Functions
+```
 AutoPointInView
 AutoRetrievePath
 AutoQueryRejectBodies
@@ -63,15 +75,24 @@ AutoWorldCenterOfMass
 AutoSpeed
 AutoPredictPosition
 AutoPredictPlayerPosition
+```
+### Debug Functions
+```
 AutoPrint
 AutoClearConsole
 AutoDrawLines
 AutoDrawTransform
 AutoDrawBodyDebug
 AutoTooltip
+```
+### Registry Functions
+```
 AutoKeyDefaultInt
 AutoKeyDefaultFloat
 AutoKeyDefaultString
+```
+### Ui Functions
+```
 AutoAlignmentToPos
 AutoCenter
 AutoSpreadDown
