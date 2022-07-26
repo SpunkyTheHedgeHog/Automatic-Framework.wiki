@@ -1,1 +1,1 @@
-Back to Every Single Function : [Every Single Function](https://github.com/SpunkyTheHedgeHog/Automatic-Framework/wiki)
+Back to [Every Single Function](https://github.com/SpunkyTheHedgeHog/Automatic-Framework/wiki)
