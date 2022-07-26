@@ -1,5 +1,3 @@
-# Arithmetic Functions Explanations
-
 ### AutoLogistic(v, max, steep, offset)
 ### AutoLogisticScaled(v, max, steep, offset, rangemin, rangemax)
 ### AutoRound(v, increment)
