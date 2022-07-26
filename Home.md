@@ -14,15 +14,15 @@ https://gist.github.com/Thomasims/87ae244a1456f543787b12aee91e2fe8
 
 ### Arithmetic Functions
 ```
-AutoLogistic
-AutoLogisticScaled
-AutoRound
-AutoMap
-AutoClamp
-AutoWrap
-AutoLerpUnclamped
-AutoMove
-AutoDist
+AutoLogistic(v, max, steep, offset)
+AutoLogisticScaled(v, max, steep, offset, rangemin, rangemax)
+AutoRound(v, increment)
+AutoMap(v, a1, a2, b1, b2)
+AutoClamp(v, min, max)
+AutoWrap(v, min, max)
+AutoLerpUnclamped(a, b, t)
+AutoMove(a, b, t)
+AutoDist(a, b)
 ```
 ### Vector Functions
 ```
