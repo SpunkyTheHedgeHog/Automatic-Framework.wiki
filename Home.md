@@ -12,7 +12,7 @@ https://gist.github.com/Thomasims/87ae244a1456f543787b12aee91e2fe8
 
 # Here is Every Single Function :
 
-### Arithmetic Functions
+### [Arithmetic Functions](https://github.com/SpunkyTheHedgeHog/Automatic-Framework/wiki/Arithmetic-Functions-Explanations)
 ```
 AutoLogistic
 AutoLogisticScaled
