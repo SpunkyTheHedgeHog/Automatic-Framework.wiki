@@ -10,7 +10,7 @@ https://gist.github.com/Thomasims/87ae244a1456f543787b12aee91e2fe8
 
 ***
 
-Here is Every Single Function :
+# Here is Every Single Function :
 
 ### Arithmetic Functions
 ```
