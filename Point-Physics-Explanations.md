@@ -11,3 +11,11 @@ function tick(dt)
   local point, index = AutoSimCreatePoint(hoseposition, velocity)
 end
 ```
+### I've created a point and now it just floats in the air
+That's because you need update the points. Its as simple as calling AutoSimUpdate() somewhere
+```lua
+function update(dt)
+  AutoSimUpdate()
+end
+```
+### Congrats! They are falling, and colliding with things at a at times janky way!
