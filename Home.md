@@ -49,6 +49,13 @@ AutoBoundsGetCorners
 AutoBoundsSize
 AutoDrawBounds
 ```
+### Point Physics
+```
+AutoSimCreatePoint
+AutoSimUpdate
+AutoSimDo
+AutoSimDraw
+```
 ### Table Functions
 ```
 AutoTableCount
