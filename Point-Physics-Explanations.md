@@ -37,7 +37,8 @@ end
 ### I need them to do something when they collide.
 Also Easy, noticing a theme here? Just like AutoSimDo(), you can set point.collision to a function, and after the collision is resolved, it will call it, passing in the point, the index, the worldspace point of collision, the shape that was collided with, the dot product (the angle it collided at, 1 would be head on), and the delta time.
 ```lua
-local point, index = AutoSimCreatePoint(hoseposition, velocity) -- You can also put the function as the parameter of Collision for AutoSimCreatePoint, but I think this way looks better.
+local point, index = AutoSimCreatePoint(hoseposition, velocity)
+-- You can also put the function as the parameter of Collision for AutoSimCreatePoint, but I think this way looks better.
 point.collision = function (point, index, col, shape, dot, dt)
   Paint(col, 0.25)
 end
@@ -57,4 +58,15 @@ point = {
   collision, -- If the point collides, Default is true, if set to a function, then the function will be called after a collision is resolved.
   simulated, -- If the point is simulated when calling AutoSimUpdate, if set to a function, then the function will be called after the point is updated.
 }
+```
+### I want to add a lifetime to the points so they don't lag my game forever.
+Easy, after creating a point do something like this
+```lua
+point.lifetime = 0
+point.simulated = function (p, index)
+  p.lifetime = p.lifetime + GetTimeStep()
+  if p.lifetime > 8 then
+    table.remove(AutoSimulation, index)
+  end
+end
 ```
