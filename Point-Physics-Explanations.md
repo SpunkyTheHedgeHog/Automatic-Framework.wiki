@@ -18,4 +18,19 @@ function update(dt)
   AutoSimUpdate()
 end
 ```
-### Congrats! They are falling, and colliding with things at a at times janky way!
+### Congrats! They are falling, and colliding with things at a at times janky way! But they are Invisible...
+Easy fix, just call AutoSimDraw(). It can take in 3 parameters, a size multiplier (Default is 3.5), check for Occlusion (Hide the points if they are behind walls, Default is true), and a mode to draw transforms instead of circles (Default is false).
+```lua
+function draw()
+  AutoSimDraw()
+end
+```
+### I need to iterate through all the points and modify them in some way of fashion!
+Easy, I made a function called AutoSimDo() that takes in a function, and executes it on all points.
+```lua
+function update()
+  AutoSimDo(function (point, index)
+    point.vel = VecAdd(point.vel, Vec(0, math.sin(GetTime()) * 20, 0))
+  end
+end
+```
