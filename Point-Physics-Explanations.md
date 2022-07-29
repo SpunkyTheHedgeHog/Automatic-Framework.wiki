@@ -72,4 +72,4 @@ point.simulated = function (p, index)
   end
 end
 ```
-Remember, Points are just tables, do whatever you want with them. 
+Remember, Points are just tables, do whatever you want with them. To see it's capabilities, or if you learn better by looking at code in use, check out [The Chemically Infused Airspray](https://steamcommunity.com/sharedfiles/filedetails/?id=2842089454)
