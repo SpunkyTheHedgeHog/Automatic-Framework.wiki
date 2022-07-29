@@ -34,3 +34,27 @@ function YeetThemPointsIntoTheSky()
   end)
 end
 ```
+### I need them to do something when they collide.
+Also Easy, noticing a theme here? Just like AutoSimDo(), you can set point.collision to a function, and after the collision is resolved, it will call it, passing in the point, the index, the worldspace point of collision, the shape that was collided with, the dot product (the angle it collided at, 1 would be head on), and the delta time.
+```lua
+local point, index = AutoSimCreatePoint(hoseposition, velocity) -- You can also put the function as the parameter of Collision for AutoSimCreatePoint, but I think this way looks better.
+point.collision = function (point, index, col, shape, dot, dt)
+  Paint(col, 0.25)
+end
+```
+### What does a point store?
+A point is just a table, nothing special. It looks like this :
+```lua
+point = {
+  pos, -- the position of the point, Vec(x,y,z)
+  vel, -- the velocity of the point, Vec(x,y,z)
+  acc, -- the acceleration of the point, another Vec(x,y,z)
+
+  radius, -- the radius in which the point checks for collision, a number
+  mass, -- How heavy the point is, this effects how much it can push objects, and how much it is affected by drag, a number (default is 1)
+  reflectivity, -- How much the point will bounce off of objects, 0 will make it lose all momentum, 1 will make it never lose speed when it bounces (default is 0)
+  
+  collision, -- If the point collides, Default is true, if set to a function, then the function will be called after a collision is resolved.
+  simulated, -- If the point is simulated when calling AutoSimUpdate, if set to a function, then the function will be called after the point is updated.
+}
+```
