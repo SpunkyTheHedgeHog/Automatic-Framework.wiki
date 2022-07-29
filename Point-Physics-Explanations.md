@@ -72,4 +72,4 @@ point.simulated = function (p, index)
   end
 end
 ```
-Remember, Points are just tables, do whatever you want with them
+Remember, Points are just tables, do whatever you want with them. 
