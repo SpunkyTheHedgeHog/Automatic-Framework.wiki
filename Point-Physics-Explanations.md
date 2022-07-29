@@ -60,13 +60,16 @@ point = {
 }
 ```
 ### I want to add a lifetime to the points so they don't lag my game forever.
-Easy, after creating a point do something like this
+Easy, after creating a point do something like this.
 ```lua
 point.lifetime = 0
+
 point.simulated = function (p, index)
   p.lifetime = p.lifetime + GetTimeStep()
+
   if p.lifetime > 8 then
     table.remove(AutoSimulation, index)
   end
 end
 ```
+Remember, Points are just tables, do whatever you want with them
