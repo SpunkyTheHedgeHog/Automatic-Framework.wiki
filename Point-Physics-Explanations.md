@@ -28,9 +28,9 @@ end
 ### I need to iterate through all the points and modify them in some way of fashion!
 Easy, I made a function called AutoSimDo() that takes in a function, and executes it on all points.
 ```lua
-function update()
+function YeetThemPointsIntoTheSky()
   AutoSimDo(function (point, index)
-    point.vel = VecAdd(point.vel, Vec(0, math.sin(GetTime()) * 20, 0))
+    point.vel = VecAdd(point.vel, Vec(0, 100, 0))
   end
 end
 ```
