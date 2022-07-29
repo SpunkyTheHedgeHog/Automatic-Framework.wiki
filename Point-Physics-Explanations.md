@@ -31,6 +31,6 @@ Easy, I made a function called AutoSimDo() that takes in a function, and execute
 function YeetThemPointsIntoTheSky()
   AutoSimDo(function (point, index)
     point.vel = VecAdd(point.vel, Vec(0, 100, 0))
-  end
+  end)
 end
 ```
