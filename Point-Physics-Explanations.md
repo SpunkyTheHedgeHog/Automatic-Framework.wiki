@@ -13,7 +13,7 @@ SIMULATION.Settings.Drag = 2
 
 A new Simulation Instance doesn't have any points that are being simulated however, you have to add them in, Which can be done with `:CreatePoint(position, velocity)`. Every point is just a pre-setup table, nothing special. The point gets added into a table (`.Points`).
 
-`:CreatePoint()` returns the created point, which allows you to edit it however you please, change it's parameters, add variables to it. A full list of all the pre-set variables and their functionality is located at the bottom of the page
+`:CreatePoint()` returns the created point, which allows you to edit it however you please, change it's parameters, add variables to it. A full list of all the pre-set variables and their functionality is located at the bottom of the page.
 ```lua
 local camera = GetCameraTransform()
 local forward = TransformToParentVec(camera, Vec(0, 0, -1))
@@ -23,6 +23,15 @@ local point = SIMULATION:CreatePoint(camera.pos, velocity)
 
 point.mass = 8
 point.reflectivity = 0.75
+```
+
+### Simulating the Points
+Now that you have some point(s) created, you can simulate them by calling `:Simulate(dt)`. This will iterate through all of the points and will update their positions, check for collisions, and solve them accordingly. I recommend calling this from the update function.
+```lua
+function update(dt)
+  -- :Simulate takes in a timestep parameter, you can put in whatever you want, though usually it makes the most sense to use the delta time given by the update function though. (It also defaults to GetTimeStep())
+  SIMULATION:Simulate(dt)
+end
 ```
 
 To Create a point, you use AutoSimCreatePoint(). This function takes in 5 parameters, though you really only need one. The first parameter is the position in worldspace that the point is created at. The second is it's starting velocity. The third is it's radius, by default it is 0. The fourth and fifth is whether it calculates collisions and if it is even simulated. The function returns the created point and the index it was created at.
