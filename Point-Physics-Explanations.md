@@ -72,11 +72,25 @@ point.life = 4
 -- point.simulate is called at the end of the processing for a point
 -- after it's positions and collisions are solved.
 -- The given function takes in the point, it's index, and the delta time used in :Simulate(dt)
-point.simulate = function(p, i, dt)
+point.simulate = function (p, i, dt)
   p.life = p.life - dt
   if p.life <= 0 then
     SIMULATION:Remove(p)
   end
+end
+```
+
+If you want to do something when a point collides with anything you can use `point.collision` in the same way you can use `point.simulate`. (This is called after the new positions have been calculated, but before point.simulate)
+```lua
+-- data is a table that contains information about the collision.
+-- data = {
+--    location, (A Vector representing where the point collided in worldspace)
+--    normal, (A Vector representing the normal in worldspace)
+--    shape, (A handle to the collided shape)
+--    incoming, (A -1 to 1 value representing the angle in which the point collided. A shallow angle would be around 0.2, colliding head on would be 1.0)
+-- }
+point.collision = function (p, i, data)
+  Explosion(data.location, 0.5)
 end
 ```
 
