@@ -46,6 +46,7 @@ function draw()
 end
 ```
 
+### Other Functions
 You can iterate through all the points by using `for i, v in pairs(SIMULATION:Points) do` but an alternative and cleaner method is using `:Do(func)`. The given function is called on every point, with the input parameters of the current point, and it's index if needed.
 ```lua
   SIMULATION:Do(function (p, i)
@@ -53,43 +54,29 @@ You can iterate through all the points by using `for i, v in pairs(SIMULATION:Po
   end)
 ```
 
-
-### I need them to do something when they collide.
-Also Easy, noticing a theme here? Just like AutoSimDo(), you can set point.collision to a function, and after the collision is resolved, it will call it, passing in the point, the index, the worldspace point of collision, the shape that was collided with, the dot product (the angle it collided at, 1 would be head on), and the delta time.
+If you want to remove a point, I recommend you don't use `table.remove(SIMULATION.Points, i)`, and instead use this :
 ```lua
-local point, index = AutoSimCreatePoint(hoseposition, velocity)
--- You can also put the function as the parameter of Collision for AutoSimCreatePoint, but I think this way looks better.
-point.collision = function (point, index, col, shape, dot, dt)
-  Paint(col, 0.25)
-end
+-- This also calls point.remove if it is a function or table of functions.
+-- This can be useful for making explosions when a point is removed or spawning stuff, use it however
+SIMULATION:Remove(pointtoremove)
 ```
-### What does a point store?
-A point is just a table, nothing special. It looks like this :
+
+### Cool Tricks and stuff that you should be aware of
+Remember Points are just tables, you can add any variable you want to them, a common thing that you might be doing is giving a point a lifetime. This can be achieved like this :
 ```lua
-point = {
-  pos, -- the position of the point, Vec(x,y,z)
-  vel, -- the velocity of the point, Vec(x,y,z)
-  acc, -- the acceleration of the point, another Vec(x,y,z)
+local point = SIMULATION:CreatePoint(pos, vel)
 
-  radius, -- the radius in which the point checks for collision, a number
-  mass, -- How heavy the point is, this effects how much it can push objects, and how much it is affected by drag, a number (default is 1)
-  reflectivity, -- How much the point will bounce off of objects, 0 will make it lose all momentum, 1 will make it never lose speed when it bounces (default is 0)
-  
-  collision, -- If the point collides, Default is true, if set to a function, then the function will be called after a collision is resolved.
-  simulated, -- If the point is simulated when calling AutoSimUpdate, if set to a function, then the function will be called after the point is updated.
-}
-```
-### I want to add a lifetime to the points so they don't lag my game forever.
-Easy, after creating a point do something like this.
-```lua
-point.lifetime = 0
+-- Creates a new variable inside the point.
+point.life = 4
 
-point.simulated = function (p, index)
-  p.lifetime = p.lifetime + GetTimeStep()
-
-  if p.lifetime > 8 then
-    table.remove(AutoSimulation, index)
+-- point.simulate is called at the end of the processing for a point, after it's positions and collisions are solved.
+point.simulate = function(p, i, dt) -- Takes in the point, it's index, and the delta time used in :Simulate(dt)
+  p.life = p.life - dt
+  if p.life <= 0 then
+    SIMULATION:Remove(p)
   end
 end
 ```
-Remember, Points are just tables, do whatever you want with them. To see it's capabilities, or if you learn better by looking at code in use, check out [The Chemically Infused Airspray](https://steamcommunity.com/sharedfiles/filedetails/?id=2842089454)
+
+
+### Point Data Structure
