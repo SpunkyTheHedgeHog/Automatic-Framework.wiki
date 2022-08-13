@@ -2,6 +2,16 @@
 You can basically create points in the world and make them fall and collide with walls.
 
 ### How do I use it?
+The First step is creating an Simulation Instance, basically a premade table containing all the functions you need. You can configure various settings 
+ such as gravity from the `.Settings` Key. You can have as many Simulation Instances as you want, I used 5 in my Cast Iron Mod. Go Wild.
+```lua
+SIMULATION = AutoSimInstance()
+
+SIMULATION.Settings.Drag = 2
+```
+
+A new Simulation Instance doesn't have any points that are being simulated however, you have to add them in, Which can be done with `:CreatePoint(position, velocity)`
+
 To Create a point, you use AutoSimCreatePoint(). This function takes in 5 parameters, though you really only need one. The first parameter is the position in worldspace that the point is created at. The second is it's starting velocity. The third is it's radius, by default it is 0. The fourth and fifth is whether it calculates collisions and if it is even simulated. The function returns the created point and the index it was created at.
 ```lua
 function tick(dt)
