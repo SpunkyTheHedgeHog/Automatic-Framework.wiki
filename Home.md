@@ -51,10 +51,12 @@ AutoDrawBounds
 ```
 ### Point Physics
 ```
-AutoSimCreatePoint
-AutoSimUpdate
-AutoSimDo
-AutoSimDraw
+AutoSimInstance()
+ -- CreatePoint()
+ -- Simulate()
+ -- Remove()
+ -- Do()
+ -- Draw()
 ```
 ### Table Functions
 ```
