@@ -69,8 +69,10 @@ local point = SIMULATION:CreatePoint(pos, vel)
 -- Creates a new variable inside the point.
 point.life = 4
 
--- point.simulate is called at the end of the processing for a point, after it's positions and collisions are solved.
-point.simulate = function(p, i, dt) -- Takes in the point, it's index, and the delta time used in :Simulate(dt)
+-- point.simulate is called at the end of the processing for a point
+-- after it's positions and collisions are solved.
+-- The given function takes in the point, it's index, and the delta time used in :Simulate(dt)
+point.simulate = function(p, i, dt)
   p.life = p.life - dt
   if p.life <= 0 then
     SIMULATION:Remove(p)
