@@ -102,6 +102,13 @@ SIMULATION.Settings.Steps = 16
 -- This is the equivalent of calling SIMULATION:Simulate(dt / 16) 16 times per update.
 ```
 
+If you want to ignore collision with QueryReject/QueryRequire functions putting them in presimulate is what you want
+```lua
+point.presimulate = function (p, i, dt)
+  QueryRejectBody(body)
+end
+```
+
 ### Point Data Structure
 ```lua
 New_Point = {
