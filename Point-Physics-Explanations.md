@@ -95,6 +95,12 @@ point.collision = function (p, i, data)
 end
 ```
 
+If you want your simulation to be more accurate, or if your points are traveling at high velocities, it is very useful to change the Steps of the simulation. The Default is 1
+```lua
+SIMULATION.Settings.Steps = 16
+
+-- This is the equivalent of calling SIMULATION:Simulate(dt / 16) 16 times per update.
+```
 
 ### Point Data Structure
 ```lua
