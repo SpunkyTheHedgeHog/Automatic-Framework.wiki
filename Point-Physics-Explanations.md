@@ -7,11 +7,18 @@ The First step is creating an Simulation Instance, basically a premade table con
 ```lua
 SIMULATION = AutoSimInstance()
 
--- Configure The Drag (basically makes particles lose some of their velocity over time)
+-- Configure the Drag (basically makes particles lose some of their velocity over time)
 SIMULATION.Settings.Drag = 2
 ```
 
-A new Simulation Instance doesn't have any points that are being simulated however, you have to add them in, Which can be done with `:CreatePoint(position, velocity)`
+A new Simulation Instance doesn't have any points that are being simulated however, you have to add them in, Which can be done with `:CreatePoint(position, velocity)`. Every point is just a pre-setup table, nothing special. The point gets added into a table (`.Points`)
+```lua
+local camera = GetCameraTransform()
+local forward = TransformToParentVec(camera, Vec(0, 0, -1))
+local velocity = VecScale(forward, 8)
+
+SIMULATION:CreatePoint(camera.pos, velocity)
+```
 
 To Create a point, you use AutoSimCreatePoint(). This function takes in 5 parameters, though you really only need one. The first parameter is the position in worldspace that the point is created at. The second is it's starting velocity. The third is it's radius, by default it is 0. The fourth and fifth is whether it calculates collisions and if it is even simulated. The function returns the created point and the index it was created at.
 ```lua
