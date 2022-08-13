@@ -29,7 +29,9 @@ point.reflectivity = 0.75
 Now that you have some point(s) created, you can simulate them by calling `:Simulate(dt)`. This will iterate through all of the points and will update their positions, check for collisions, and solve them accordingly. I recommend calling this from the update function.
 ```lua
 function update(dt)
-  -- :Simulate takes in a timestep parameter, you can put in whatever you want, though usually it makes the most sense to use the delta time given by the update function though. (It also defaults to GetTimeStep())
+  -- :Simulate takes in a timestep parameter, you can put in whatever you want.
+  -- Though usually it makes the most sense to use the delta time given by the update function though.
+  -- (It also defaults to GetTimeStep())
   SIMULATION:Simulate(dt)
 end
 ```
