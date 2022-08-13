@@ -7,6 +7,7 @@ The First step is creating an Simulation Instance, basically a premade table con
 ```lua
 SIMULATION = AutoSimInstance()
 
+-- Configure The Drag (basically makes particles lose some of their velocity over time)
 SIMULATION.Settings.Drag = 2
 ```
 
