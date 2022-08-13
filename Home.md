@@ -52,11 +52,11 @@ AutoDrawBounds
 ### Point Physics
 ```
 AutoSimInstance()
- -- CreatePoint()
- -- Simulate()
- -- Remove()
- -- Do()
- -- Draw()
+ Instance:CreatePoint()
+ Instance:Simulate()
+ Instance:Remove()
+ Instance:Do()
+ Instance:Draw()
 ```
 ### Table Functions
 ```
