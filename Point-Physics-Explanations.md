@@ -91,8 +91,29 @@ If you want to do something when a point collides with anything you can use `poi
 -- }
 point.collision = function (p, i, data)
   Explosion(data.location, 0.5)
+  SIMULATION:Remove(p)
 end
 ```
 
 
 ### Point Data Structure
+```lua
+New_Point = {
+  pos = Given_Position -- Default is Vec(0, 0, 0)
+  vel = Given_Velocity -- Default is Vec(0, 0, 0)
+  acc = Vec(0, 0, 0)
+
+  radius = 0 -- A much extra the raycast overshoots, while in no way perfect, it can give the point a illusion of having size
+  mass = 1 -- The mass, affects drag, and how much force is exerted into bodies upon collision if the Setting 'PointsAffectBodies' is true
+  reflectivity = 0 -- How much the point velocity is retained when a point bounces, a value of 0 will make the point fall flat, a value of 1 will make the point endlessly bounce
+
+  -- For these variables, if they are set to a function, or a table of functions, they will called when the according event happens, check source code for more specific info.
+  collision = true -- If false, the point will not check for collision. Called after a collision is solved
+  simulate = true -- If false, the point will not simulate. Called after a point solves for it's position and collisions.
+  presimulate = nil -- Called before a point solves for it's position and collisions.
+  draw = true -- If false, the point will not drawn, Called after a point is drawn with :Draw()
+  remove = nil -- Called when the point is removed via :Remove()
+		
+  color = { 1, 1, 1, 1 } -- The UiColor that is used when a point is drawn
+}
+```
