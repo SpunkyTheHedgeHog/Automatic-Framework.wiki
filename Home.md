@@ -49,14 +49,12 @@ AutoBoundsGetCorners
 AutoBoundsSize
 AutoDrawBounds
 ```
-### Point Physics
+### Second Order Systems
 ```
-AutoSimInstance()
- Instance:CreatePoint()
- Instance:Simulate()
- Instance:Remove()
- Instance:Do()
- Instance:Draw()
+AutoSOS
+AutoSOSUpdate
+AutoSOSTable
+AutoSOSTableUpdate
 ```
 ### Table Functions
 ```
@@ -121,4 +119,4 @@ AutoImage
 AutoMarker
 ```
 
-I'll make a page explaining how to use the UI functions one day, for now though, looking at [Autumnatic's Dev Map](https://steamcommunity.com/sharedfiles/filedetails/?id=2837641138) can help
+I'll make a page explaining how to use the UI functions one day, for now though, looking at other of my mods can help, though beware they may be out dated. (https://steamcommunity.com/sharedfiles/filedetails/?id=2837641138) can help
