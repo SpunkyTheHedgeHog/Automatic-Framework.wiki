@@ -27,4 +27,4 @@ To draw a graph, it is as easy as doing :
 ```lua
 AutoGraphDraw(id)
 ```
-The function can also take in 6 parameters though. First is the id of course. Second and third are the size on the x and the y, default is 128 and 64. Third and fourth is the range that is graphed, if not left nil, then the graph will automatically stretch the values to fill the top and bottom of the graph, but if you assign these, it will show the range instead. Last is the line width in pixels, by default it is 2, which I find to look the best, but it can be changed to whatever.
+The function can also take in 6 parameters though. First is the id of course. Second and third are the size on the x and the y, default is 128 and 64. Third and fourth is the range that is graphed, if left `nil`, then the graph will automatically stretch the values to fill the top and bottom of the graph, but if you assign these, it will show the range instead. Last is the line width in pixels, by default it is 2, which I find to look the best, but it can be changed to whatever.
