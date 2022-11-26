@@ -57,7 +57,11 @@ You can iterate through all the points by using `for i, v in pairs(SIMULATION:Po
 If you want to remove a point, I recommend you don't use `table.remove(SIMULATION.Points, i)`, and instead use this :
 ```lua
 -- This also calls point.remove if it is a function or table of functions.
--- This can be useful for making explosions when a point is removed or spawning stuff, use it however
+-- This can be useful for making explosions when a point is removed or spawning stuff
+SIMULATION:Remove(point_index)
+```
+Deprecated method, before 1.9 versions of the framework use the point
+```lua
 SIMULATION:Remove(pointtoremove)
 ```
 
